@@ -44,23 +44,14 @@ namespace AssetGenerator
             var url = baseUrl;
             using (var client = new HttpClient())
             {
-
                 // Set up headers to match the fetch request
-                client.DefaultRequestHeaders.Add("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8");
-                client.DefaultRequestHeaders.Add("Accept-Language", "en-US,en;q=0.9");
+                client.DefaultRequestHeaders.Add("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7");
+                client.DefaultRequestHeaders.Add("Accept-Language", "en-US,en;q=0.9,ro;q=0.8");
                 client.DefaultRequestHeaders.Add("Cache-Control", "no-cache");
                 client.DefaultRequestHeaders.Add("Pragma", "no-cache");
                 client.DefaultRequestHeaders.Add("Priority", "u=0, i");
-                client.DefaultRequestHeaders.Add("Sec-Ch-Ua", "\"Not;A=Brand\";v=\"99\", \"Brave\";v=\"139\", \"Chromium\";v=\"139\"");
-                client.DefaultRequestHeaders.Add("Sec-Ch-Ua-Mobile", "?0");
-                client.DefaultRequestHeaders.Add("Sec-Ch-Ua-Platform", "\"Windows\"");
-                client.DefaultRequestHeaders.Add("Sec-Fetch-Dest", "document");
-                client.DefaultRequestHeaders.Add("Sec-Fetch-Mode", "navigate");
-                client.DefaultRequestHeaders.Add("Sec-Fetch-Site", "none");
-                client.DefaultRequestHeaders.Add("Sec-Fetch-User", "?1");
-                client.DefaultRequestHeaders.Add("Sec-Gpc", "1");
                 client.DefaultRequestHeaders.Add("Upgrade-Insecure-Requests", "1");
-                client.DefaultRequestHeaders.UserAgent.ParseAdd("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36");
+                client.DefaultRequestHeaders.UserAgent.ParseAdd("LiChessToolsBot/1.0 (https://siderite.dev/LiChessTools;costin.manda@gmail.com) HttpClient/0.0");
 
                 var list = new List<string>();
                 //File.Delete("wiki.json");
@@ -86,6 +77,7 @@ namespace AssetGenerator
                         break;
                     }
                     url = baseUrl + "&apcontinue=" + search?.@continue?.apcontinue + "&continue=" + search?.@continue?.@continue;
+                    await Task.Delay(1000);
                 }
                 var regex = regCotTitle();
                 var associations = new Dictionary<string, HashSet<string>>();
