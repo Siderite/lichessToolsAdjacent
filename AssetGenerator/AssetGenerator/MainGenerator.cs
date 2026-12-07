@@ -13,6 +13,7 @@ namespace AssetGenerator
     /// <param name="translationGenerator"></param>
     /// <param name="puzzleGenerator"></param>
     /// <param name="pieceSetValidator"></param>
+    /// <param name="constantsGenerator"></param>
     public class MainGenerator(
 #pragma warning disable CS9113 // Parameter is unread.
         ICountryGenerator countryGenerator,
@@ -23,7 +24,8 @@ namespace AssetGenerator
         IOpeningGenerator openingGenerator,
         ITranslationGenerator translationGenerator,
         IPuzzleGenerator puzzleGenerator,
-        IPieceSetValidator pieceSetValidator
+        IPieceSetValidator pieceSetValidator,
+        IRoundConstantsGenerator constantsGenerator
 #pragma warning restore CS9113 // Parameter is unread.
             )
     {
@@ -37,6 +39,7 @@ namespace AssetGenerator
         {
             var tasks = new List<Task>
             {
+                constantsGenerator.Generate(),
                 countryGenerator.Generate(),
                 gambitGenerator.Generate(),
                 flairGenerator.Generate(),

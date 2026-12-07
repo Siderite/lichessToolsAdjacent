@@ -24,6 +24,7 @@ namespace AssetGenerator
         private static void ConfigureServices(IServiceCollection services)
         {
             services
+                .AddSingleton<IRoundConstantsGenerator, RoundConstantsGenerator>()
                 .AddSingleton<ICountryGenerator, CountryGenerator>()
                 .AddSingleton<IFlairGenerator,FlairGenerator>()
                 .AddSingleton<IGambitGenerator, GambitGenerator>()
